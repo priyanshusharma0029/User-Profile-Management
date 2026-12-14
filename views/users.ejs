@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+      <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+</head>
+<body class="bg-slate-900 px-4">
+
+    <button onclick="history.back()" class=" bg-gray-700 text-white px-4 py-1 mt-2 mx-8 rounded-lg">Back</button>
+
+    <div class="text-white text-xl px-10 pt-5 pb-5"><h1>User Profile</h1></div>
+
+    <form action="/search" method="get" class="px-4 pb-4 text-white mx-100">
+        <input class="bg-slate-700 p-2 mx-1 w-130 rounded-lg" type="text" placeholder="Search Name" name="Name">
+        <button class="bg-yellow-500 p-2 rounded-lg w-25" type="submit">Search</button>
+    </form>
+
+
+<div class="flex flex-wrap gap-3 px-5">
+    <% users.forEach((user)=>{ %>
+
+    <div class="bg-slate-800 rounded-lg py-7 px-4 w-70 h-70">
+
+    <img src="<%= user.Image %>" class="w-35 h-35 object-cover rounded-full mx-auto">
+    <h1 class="text-white"><%= user.Name %></h1>
+    <p class="text-white"><%= user.Email %></p>
+    
+    <div class="flex gap-3 mt-4">
+        <form action="/delete/<%= user._id %>" method="post">
+            <button type="submit" class="bg-red-600 text-white px-4 py-1 rounded-lg  ">  Delete  </button>
+        </form>
+
+        <form action="/edit/<%= user._id %>" method="get">
+            <button type="submit" class="bg-blue-600 text-white px-4 py-1 rounded-lg ">  Edit  </button>
+        </form>
+    </div>
+
+
+    </div>
+
+    <%  })%> 
+
+</div>
+
+</body>
+</html>

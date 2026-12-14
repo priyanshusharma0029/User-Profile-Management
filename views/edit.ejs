@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+      <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+</head>
+<body class="bg-gray-900">
+    
+    <button onclick="history.back()" class=" bg-gray-700 text-white px-4 py-1 mt-2 mx-8 rounded-lg">Back</button>
+
+    <div class="text-white text-xl px-10 pt-5 pb-5"><h1>Edit User</h1></div>
+
+<form action="/update/<%= user._id %>" method="post">
+    <div class="text-white flex flex-row p-6 gap-4 items-center">
+        <input class="border-1 rounded-lg p-2 text-md" type="text" placeholder="Name" name="Name" value="<%= user.Name %>" required>
+        <input class="border-1 rounded-lg p-2 text-md" type="email" placeholder="Email" name="Email" value="<%= user.Email %>" required>
+        <input class="border-1 rounded-lg p-2 text-md" type="text" placeholder="Image" name="Image" value="<%= user.Image %>" required>
+
+        <button type="submit" class="w-30 h-8 text-black rounded-lg bg-pink-600 ">Update</button>
+    </div>
+</form>
+
+</body>
+</html>
